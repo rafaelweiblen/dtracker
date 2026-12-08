@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-04-25  
-**Current Work:** Brownfield mapping + project initialization — concluído
+**Last Updated:** 2026-12-08  
+**Current Work:** Feature `weight-month-calendar` verificada (PASS) — calendário de kg em `/weight` com navegação isolada ao mês.
 
 ---
 

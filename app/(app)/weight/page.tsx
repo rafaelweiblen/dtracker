@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
-import { getWeightsBetweenDates } from "@/db/queries/weights";
+import { getWeightsBetweenDates, getWeightsForMonth } from "@/db/queries/weights";
+import { WeightMonthCalendar } from "@/components/weight-month-calendar";
 import { getWeightGoal } from "@/db/queries/weight-goals";
 import { WeightSevenDayChart } from "@/components/weight-seven-day-chart";
 import { WeightTrendStatusCard } from "@/components/weight-trend-status-card";
@@ -28,9 +29,11 @@ export default async function WeightPage({
       : new Date().toISOString().slice(0, 10);
 
   const historyStart = addDaysIso(today, -89);
-  const [weights, goal] = await Promise.all([
+  const currentMonth = today.slice(0, 7);
+  const [weights, goal, monthWeights] = await Promise.all([
     getWeightsBetweenDates(session.user.id, historyStart, today),
     getWeightGoal(session.user.id),
+    getWeightsForMonth(session.user.id, currentMonth),
   ]);
 
   const goalTargetKg = goal?.targetKg ?? null;
@@ -73,6 +76,12 @@ export default async function WeightPage({
       <WeightGoalForm initialTargetKg={goalTargetKg} />
 
       {showDisclaimer ? <WeightTrendDisclaimer /> : null}
+
+      <WeightMonthCalendar
+        month={currentMonth}
+        today={today}
+        weights={monthWeights}
+      />
     </div>
   );
 }
