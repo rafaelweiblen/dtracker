@@ -24,7 +24,7 @@ export default function LandingPage() {
 
       <div className="landing-reveal landing-reveal-delay-1 max-w-[22rem] text-left">
         <p className="text-pretty text-base leading-relaxed text-muted-foreground">
-          Registre escapadas e exercícios, veja o ritmo dia a dia e mantenha
+          Registre exercícios, água e peso, veja o ritmo dia a dia e mantenha
           consistência com leveza.
         </p>
       </div>

@@ -57,7 +57,7 @@ Botão/link de volta para `/home` no topo da página.
 ## Out of Scope
 
 - Ranking entre usuários (multi-user)
-- Sequências de escapadas (apenas exercício)
+- Outros hábitos além de exercício
 - Mais de 3 posições no ranking
 
 ---

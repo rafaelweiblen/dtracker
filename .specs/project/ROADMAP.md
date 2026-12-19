@@ -19,7 +19,7 @@
 - Dados isolados por usuário
 
 **Registro de Entradas** — COMPLETE
-- Tipos: escape (🍴) e exercício (💪)
+- Tipos: exercício (💪) e água; peso em `/weight`
 - Campo de descrição com limite de 280 caracteres
 - Salvar em data atual
 - Otimismo UI — entrada aparece imediatamente
@@ -32,13 +32,13 @@
 
 **Log Diário (Home)** — COMPLETE
 - Lista entradas do dia agrupadas por tipo
-- Streak bar: exercício consecutivo + dias desde última escapada
+- Streak bar: exercício consecutivo
 - Estado vazio com instrução de uso
 - Navegação de data via `?date=` param
 
 **Calendário Mensal** — COMPLETE
 - Grid 7 colunas por mês
-- Indicadores visuais por dia: ponto vermelho (escape), ponto verde (exercício)
+- Indicadores visuais por dia: ponto verde (exercício), azul (água), âmbar (peso)
 - Navegação entre meses
 - Link para página de detalhe de cada dia
 

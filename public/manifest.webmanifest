@@ -1,7 +1,7 @@
 {
   "name": "Diet Tracker",
   "short_name": "DTracker",
-  "description": "Registre suas escapadas da dieta e exercícios",
+  "description": "Registre exercícios, água e peso",
   "start_url": "/home",
   "display": "standalone",
   "orientation": "portrait",

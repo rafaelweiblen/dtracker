@@ -84,15 +84,8 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
         onClick={() => actionsVisible && setActionsVisible(false)}
       >
         <div className="flex flex-1 flex-col gap-1 overflow-hidden">
-          <span
-            className={cn(
-              "self-start rounded-full border px-2 py-0.5 text-xs font-medium",
-              entry.type === "escape"
-                ? "border-destructive/20 bg-destructive/10 text-destructive"
-                : "border-primary/25 bg-primary/10 text-primary"
-            )}
-          >
-            {entry.type === "escape" ? "Escapada" : "Exercício"}
+          <span className="self-start rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+            Exercício
           </span>
           <p className="break-words text-sm leading-snug">{entry.description}</p>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">

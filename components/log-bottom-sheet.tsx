@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { UtensilsCrossed, Dumbbell, Scale, Droplets } from "lucide-react";
+import { Dumbbell, Scale, Droplets } from "lucide-react";
 import { BottomSheet } from "./bottom-sheet";
 import { EntryForm } from "./entry-form";
 import { WeightForm } from "./weight-form";
@@ -9,8 +9,7 @@ import { createEntry } from "@/app/actions/entries";
 import { WATER_DESCRIPTION, type Entry } from "@/db/schema";
 import type { PendingEntry } from "@/types/offline";
 
-type HabitEntryType = "escape" | "exercise";
-type SelectedMode = HabitEntryType | "weight" | null;
+type SelectedMode = "exercise" | "weight" | null;
 
 function localDateISO(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -98,17 +97,6 @@ export function LogBottomSheet({
           </p>
           <button
             type="button"
-            onClick={() => setSelectedMode("escape")}
-            className="flex items-center gap-3 rounded-xl border border-destructive/25 bg-destructive/[0.08] p-4 text-left transition-colors hover:bg-destructive/[0.12] active:bg-destructive/[0.14]"
-          >
-            <UtensilsCrossed size={24} className="shrink-0 text-destructive" aria-hidden />
-            <div>
-              <p className="font-semibold text-destructive">Escapei da dieta</p>
-              <p className="text-sm text-muted-foreground">Registre o que você comeu</p>
-            </div>
-          </button>
-          <button
-            type="button"
             onClick={() => setSelectedMode("exercise")}
             className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/[0.08] p-4 text-left transition-colors hover:bg-primary/[0.12] active:bg-primary/[0.14]"
           >
@@ -163,7 +151,6 @@ export function LogBottomSheet({
         />
       ) : (
         <EntryForm
-          type={selectedMode}
           onSuccess={(entry) => {
             onNewEntry?.(entry);
             handleClose();

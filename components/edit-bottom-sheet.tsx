@@ -4,7 +4,7 @@ import { useEffect, useId, useState, useTransition } from "react";
 import { BottomSheet } from "./bottom-sheet";
 import { updateEntry } from "@/app/actions/entries";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, UtensilsCrossed, Dumbbell } from "lucide-react";
+import { ChevronLeft, Dumbbell } from "lucide-react";
 import type { Entry } from "@/db/schema";
 import { cn } from "@/lib/utils";
 
@@ -62,11 +62,7 @@ export function EditBottomSheet({ entry, onClose }: EditBottomSheetProps) {
             <ChevronLeft size={20} />
           </button>
           <p className="font-medium">
-            {entry?.type === "escape" ? (
-              <><UtensilsCrossed size={16} className="inline-block text-destructive" aria-hidden /> Editar escapada</>
-            ) : (
-              <><Dumbbell size={16} className="inline-block text-primary" aria-hidden /> Editar exercício</>
-            )}
+            <Dumbbell size={16} className="inline-block text-primary" aria-hidden /> Editar exercício
           </p>
         </div>
 

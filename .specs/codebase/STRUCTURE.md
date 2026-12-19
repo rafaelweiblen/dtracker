@@ -42,7 +42,7 @@ app/
 │   ├── log-fab.tsx             # Floating action button
 │   ├── month-grid.tsx          # Calendar month grid
 │   ├── sign-out-button.tsx
-│   └── streak-bar.tsx          # Exercise streak + days since escape
+│   └── streak-bar.tsx          # Exercise streak
 ├── db/
 │   ├── index.ts                # Drizzle client (Turso/local)
 │   ├── schema.ts               # users, accounts, entries tables

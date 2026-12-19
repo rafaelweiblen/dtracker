@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-12-08  
-**Current Work:** Feature `weight-month-calendar` verificada (PASS) — calendário de kg em `/weight` com navegação isolada ao mês.
+**Last Updated:** 2026-12-18  
+**Current Work:** Remoção da feature de escapadas da dieta (`entries.type = escape`).
 
 ---
 

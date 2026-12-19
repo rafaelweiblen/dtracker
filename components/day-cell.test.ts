@@ -32,9 +32,9 @@ describe("DayCell state logic", () => {
     });
   });
 
-  it("indicator: shows escape and exercise independently", () => {
-    const hasEscape = true;
-    const hasExercise = false;
-    expect(hasEscape && !hasExercise).toBe(true);
+  it("indicator: shows exercise and water independently", () => {
+    const hasExercise = true;
+    const hasWater = false;
+    expect(hasExercise && !hasWater).toBe(true);
   });
 });

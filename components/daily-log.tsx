@@ -27,7 +27,6 @@ export function DailyLog({ initialEntries, date, readOnly = false, currentWeight
   const [, startTransition] = useTransition();
   const { enqueue } = useSyncQueue();
 
-  const escapes = optimisticEntries.filter((e) => e.type === "escape");
   const exercises = optimisticEntries.filter((e) => e.type === "exercise");
   const water = optimisticEntries.filter((e) => e.type === "water");
   const isEmpty = optimisticEntries.length === 0;
@@ -46,19 +45,12 @@ export function DailyLog({ initialEntries, date, readOnly = false, currentWeight
             Comece pelo primeiro registro
           </p>
           <p className="mt-2 max-w-[17rem] text-sm leading-relaxed text-muted-foreground">
-            Use o botão <Plus className="mx-0.5 inline size-3.5 align-text-bottom text-primary" aria-hidden /> no canto inferior direito para registrar uma escapada ou um exercício. Os registros aparecem aqui por dia.
+            Use o botão <Plus className="mx-0.5 inline size-3.5 align-text-bottom text-primary" aria-hidden /> no canto inferior direito para registrar um exercício, água ou peso. Os registros aparecem aqui por dia.
           </p>
         </div>
       ) : (
         <>
           <EntrySection
-            type="escape"
-            entries={escapes}
-            onEdit={setEditingEntry}
-            onDelete={handleDelete}
-          />
-          <EntrySection
-            type="exercise"
             entries={exercises}
             onEdit={setEditingEntry}
             onDelete={handleDelete}

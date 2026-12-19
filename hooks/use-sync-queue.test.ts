@@ -25,7 +25,7 @@ function applyFlushFailure(
 function makeEntry(id: string, retries = 0): PendingEntry {
   return {
     id,
-    type: "escape",
+    type: "exercise",
     description: "test",
     date: "2025-04-20",
     createdAt: Date.now(),

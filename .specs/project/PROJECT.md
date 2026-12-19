@@ -1,13 +1,13 @@
 # DTracker — Rastreador de Dieta e Exercício
 
-**Vision:** Aplicativo mobile-first para rastrear escapadas da dieta e sessões de exercício, com contadores de sequência e histórico visual.  
+**Vision:** Aplicativo mobile-first para rastrear sessões de exercício, água e peso, com contadores de sequência e histórico visual.  
 **For:** Uso pessoal — usuário único rastreando sua própria disciplina  
-**Solves:** Falta de um lugar simples para registrar "escapei hoje" ou "exercitei hoje" e visualizar tendências ao longo do tempo
+**Solves:** Falta de um lugar simples para registrar "exercitei hoje", água e peso e visualizar tendências ao longo do tempo
 
 ## Goals
 
-- Registro rápido de escapadas e exercícios com descrição (< 3 taps do início ao salvar)
-- Visibilidade de consistência: streaks de exercício e dias sem escapar
+- Registro rápido de exercícios com descrição (< 3 taps do início ao salvar)
+- Visibilidade de consistência: streaks de exercício
 - Funcionar offline — o app deve aceitar registros mesmo sem internet
 
 ## Tech Stack
@@ -23,9 +23,9 @@
 
 **v1 inclui:**
 - Autenticação com Google OAuth
-- Registro de entradas: tipo (escape/exercício) + descrição + data
+- Registro de entradas: tipo (exercício/água) + descrição + data; peso em tabela própria
 - Log diário com edição e exclusão por swipe
-- Streak bar: dias consecutivos de exercício + dias desde última escapada
+- Streak bar: dias consecutivos de exercício
 - Calendário mensal com indicadores visuais por dia
 - Página de detalhe para qualquer dia passado
 - Seleção de data passada ao criar registro (não apenas hoje)
@@ -35,7 +35,7 @@
 **Explicitamente fora de escopo:**
 - Multi-usuário ou compartilhamento
 - Metas calóricas ou nutritivas
-- Categorias além de escape/exercício
+- Categorias além de exercício/água/peso
 - Notificações push
 - Exportação de dados
 

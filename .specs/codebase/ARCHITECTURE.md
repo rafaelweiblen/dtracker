@@ -104,7 +104,6 @@ getStreaks(userId, today)
   → fetch all entries for user (ordered by date desc)
   → computeStreaks(rows, today)
     → exerciseStreak: count consecutive days ending today or yesterday
-    → daysSinceEscape: days between last escape date and today
 ```
 
 ## Code Organization

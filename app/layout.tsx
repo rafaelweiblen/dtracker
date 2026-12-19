@@ -15,7 +15,7 @@ const nunito = Nunito({
 });
 
 const title = "Diet Tracker";
-const description = "Registre suas escapadas da dieta e exercícios";
+const description = "Registre exercícios, água e peso";
 
 function metadataBase(): URL | undefined {
   try {

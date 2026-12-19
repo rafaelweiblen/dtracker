@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, useTransition } from "react";
-import { ChevronDown, ChevronLeft, WifiOff, UtensilsCrossed, Dumbbell } from "lucide-react";
+import { ChevronDown, ChevronLeft, WifiOff, Dumbbell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createEntry } from "@/app/actions/entries";
 import type { Entry } from "@/db/schema";
@@ -22,15 +22,7 @@ function formatDateLabel(date: string): string {
   return new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short" }).format(d);
 }
 
-type HabitEntryType = "escape" | "exercise";
-
-const PLACEHOLDER: Record<HabitEntryType, string> = {
-  escape: "O que você comeu…",
-  exercise: "Qual exercício você fez…",
-};
-
 interface EntryFormProps {
-  type: HabitEntryType;
   onSuccess: (entry: Entry) => void;
   onBack?: () => void;
   initialDescription?: string;
@@ -39,7 +31,6 @@ interface EntryFormProps {
 }
 
 export function EntryForm({
-  type,
   onSuccess,
   onBack,
   initialDescription = "",
@@ -74,7 +65,7 @@ export function EntryForm({
         const now = new Date();
         await enqueue({
           id,
-          type,
+          type: "exercise",
           description: trimmed,
           date: selectedDate,
           createdAt: now.getTime(),
@@ -82,7 +73,7 @@ export function EntryForm({
         const fakeEntry: Entry = {
           id,
           userId: "",
-          type,
+          type: "exercise",
           description: trimmed,
           date: selectedDate,
           createdAt: now,
@@ -97,7 +88,7 @@ export function EntryForm({
 
     startTransition(async () => {
       try {
-        const entry = await createEntry({ type, description: trimmed, date: selectedDate });
+        const entry = await createEntry({ type: "exercise", description: trimmed, date: selectedDate });
         onSuccess(entry);
       } catch {
         setError("Erro ao salvar. Tente novamente.");
@@ -120,11 +111,7 @@ export function EntryForm({
             </button>
           )}
           <p className="font-medium">
-            {type === "escape" ? (
-              <><UtensilsCrossed size={16} className="inline-block text-destructive" aria-hidden /> Escapei da dieta</>
-            ) : (
-              <><Dumbbell size={16} className="inline-block text-primary" aria-hidden /> Fiz exercício</>
-            )}
+            <Dumbbell size={16} className="inline-block text-primary" aria-hidden /> Fiz exercício
           </p>
           {!isOnline && (
             <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
@@ -153,7 +140,7 @@ export function EntryForm({
             id={descriptionFieldId}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder={PLACEHOLDER[type]}
+            placeholder="Qual exercício você fez…"
             rows={4}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? descriptionErrorId : undefined}

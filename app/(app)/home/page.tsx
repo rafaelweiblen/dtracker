@@ -48,10 +48,7 @@ export default async function HomePage({
       </header>
 
       <div className="home-section-reveal home-section-reveal-delay-1 mt-7">
-        <StreakBar
-          exerciseStreak={streaks.exerciseStreak}
-          daysSinceEscape={streaks.daysSinceEscape}
-        />
+        <StreakBar exerciseStreak={streaks.exerciseStreak} />
       </div>
 
       <div className="home-section-reveal home-section-reveal-delay-2 mt-10 flex flex-col gap-5">

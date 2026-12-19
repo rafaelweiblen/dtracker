@@ -1,6 +1,6 @@
 # dtracker
 
-Registo pessoal de hábitos (exercício, escapadas, água, peso) com calendário e tendências.
+Registo pessoal de hábitos (exercício, água, peso) com calendário e tendências.
 
 ## Language
 

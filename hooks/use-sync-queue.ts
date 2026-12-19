@@ -39,6 +39,11 @@ export function useSyncQueue() {
 
       for (const entry of all) {
         if (entry.status === "failed") continue;
+        const type = entry.type as string;
+        if (type !== "exercise" && type !== "water") {
+          await db.delete(STORE, entry.id);
+          continue;
+        }
         try {
           await createEntry({ type: entry.type, description: entry.description, date: entry.date });
           await db.delete(STORE, entry.id);

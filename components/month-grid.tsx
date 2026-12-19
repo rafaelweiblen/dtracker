@@ -34,7 +34,6 @@ export function MonthGrid({ month, summary, today }: MonthGridProps) {
       <DayCell
         key={date}
         date={date}
-        hasEscape={s?.escapeCount > 0}
         hasExercise={s?.exerciseCount > 0}
         hasWater={(s?.waterCount ?? 0) > 0}
         hasWeight={s?.hasWeight ?? false}

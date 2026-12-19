@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 
 export interface DayCellProps {
   date: string; // YYYY-MM-DD
-  hasEscape: boolean;
   hasExercise: boolean;
   hasWater: boolean;
   hasWeight: boolean;
@@ -13,7 +12,6 @@ export interface DayCellProps {
 
 function linkAriaLabel(
   date: string,
-  hasEscape: boolean,
   hasExercise: boolean,
   hasWater: boolean,
   hasWeight: boolean
@@ -24,7 +22,6 @@ function linkAriaLabel(
     month: "long",
   }).format(new Date(`${date}T12:00:00`));
   const bits: string[] = [];
-  if (hasEscape) bits.push("escapada registada");
   if (hasExercise) bits.push("exercício registado");
   if (hasWater) bits.push("água registada");
   if (hasWeight) bits.push("peso registado");
@@ -34,7 +31,6 @@ function linkAriaLabel(
 
 export function DayCell({
   date,
-  hasEscape,
   hasExercise,
   hasWater,
   hasWeight,
@@ -42,7 +38,7 @@ export function DayCell({
   isFuture,
 }: DayCellProps) {
   const day = parseInt(date.slice(8), 10);
-  const hasAnyMarker = hasEscape || hasExercise || hasWater || hasWeight;
+  const hasAnyMarker = hasExercise || hasWater || hasWeight;
 
   const inner = (
     <div
@@ -54,9 +50,6 @@ export function DayCell({
     >
       <span>{day}</span>
       <div className="flex gap-0.5">
-        {hasEscape && (
-          <span className="size-1.5 rounded-full bg-destructive" aria-hidden />
-        )}
         {hasExercise && (
           <span className="size-1.5 rounded-full bg-primary" aria-hidden />
         )}
@@ -78,7 +71,6 @@ export function DayCell({
       href={`/day/${date}`}
       aria-label={linkAriaLabel(
         date,
-        hasEscape,
         hasExercise,
         hasWater,
         hasWeight
