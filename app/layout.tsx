@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   title,
   description,
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icons/dt-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/dt-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
@@ -45,8 +52,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0B0B0C",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -57,17 +66,17 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${inter.variable} h-full`}
-      style={{ colorScheme: "dark" }}
+      className={`${inter.variable} h-full bg-shell`}
+      style={{ colorScheme: "dark", backgroundColor: "#0B0B0C" }}
     >
-      <body className="flex h-full justify-center font-sans">
+      <body className="flex min-h-dvh justify-center bg-shell font-sans">
         <a
           href="#main-content"
           className="fixed left-4 top-0 z-[100] translate-y-[-120%] rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-md outline-none transition-transform duration-200 focus-visible:translate-y-4 focus-visible:ring-2 focus-visible:ring-ring"
         >
           Ir para o conteúdo principal
         </a>
-        <div className="relative flex h-full w-full max-w-sm flex-col bg-background">
+        <div className="relative flex min-h-dvh w-full max-w-sm flex-col bg-background">
           {children}
         </div>
       </body>

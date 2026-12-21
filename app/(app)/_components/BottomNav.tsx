@@ -24,7 +24,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="safe-area-bottom z-50 border-t border-border bg-card/90 backdrop-blur-md supports-[backdrop-filter]:bg-card/80"
+      className="safe-area-bottom z-50 border-t border-border bg-card"
     >
       <ul className="flex min-h-16 items-stretch justify-around px-1 pt-1">
         {links.map(({ href, label, icon: Icon }) => {
