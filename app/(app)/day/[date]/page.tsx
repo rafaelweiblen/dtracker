@@ -64,12 +64,17 @@ export default async function DayDetailPage({
       </div>
       <WeekStrip today={today} selected={date} markedDates={exerciseDates} />
       <div className="mt-4 flex flex-col gap-5">
-        <HealthPulseCard view={healthDayToView(healthDay)} />
         <HomeClientWrapper
           initialTodayWeight={weightData.today}
           previousWeight={weightData.previous}
           initialEntries={entries}
           date={date}
+          belowMetrics={
+            <HealthPulseCard
+              view={healthDayToView(healthDay)}
+              date={date}
+            />
+          }
         />
       </div>
     </div>

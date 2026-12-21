@@ -13,6 +13,8 @@ app/
 │   │   ├── home/page.tsx       # Daily log view
 │   │   ├── calendar/page.tsx   # Monthly calendar view
 │   │   ├── day/[date]/page.tsx # Past day detail view
+│   │   ├── health/[date]/page.tsx # Pulseira day (sono + treinos)
+│   │   ├── health/trend/page.tsx  # Tendência 7/14 dias
 │   │   ├── settings/page.tsx   # Profile + settings
 │   │   └── layout.tsx          # App shell with BottomNav
 │   ├── (public)/               # Unauthenticated layout group

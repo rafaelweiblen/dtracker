@@ -12,12 +12,16 @@ export function WeekStrip({
   today,
   selected,
   markedDates = [],
+  endDate,
+  hrefForDate,
 }: {
   today: string;
   selected: string;
   markedDates?: string[];
+  endDate?: string;
+  hrefForDate?: (date: string) => string;
 }) {
-  const days = buildSevenDayDates(today);
+  const days = buildSevenDayDates(endDate ?? today);
   const marked = new Set(markedDates);
 
   return (
@@ -33,7 +37,7 @@ export function WeekStrip({
         return (
           <Link
             key={date}
-            href={hrefFor(date, today)}
+            href={hrefForDate ? hrefForDate(date) : hrefFor(date, today)}
             role="listitem"
             aria-current={selectedDay ? "date" : undefined}
             className={cn(

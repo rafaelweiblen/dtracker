@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-12-20  
-**Current Work:** Health days sync P1 (sidecar + `health_days` em produção).
+**Last Updated:** 2026-12-21  
+**Current Work:** Pulseira UI de produção (`/health/[date]`, tendência, quadrantes na home).
 
 ---
 
@@ -49,6 +49,14 @@
 **Reason:** PWA não lê HC; WebView Google falhou neste HyperOS.  
 **Trade-off:** Dois ícones; token mostrado uma vez em Ajustes.  
 **Impact:** Settings “Ligar pulseira”; rota sync em produção.  
+**Status:** active
+
+### AD-008: Superfície pulseira em `/health/*`, sem 5.ª tab (2026-12-21)
+
+**Decision:** Home e `/day` mostram quatro quadrantes sempre visíveis (título + `sem dados` se a métrica faltar) **abaixo** de peso/sequência. Detalhe em `/health/[date]`; tendência em `/health/trend?date=&period=7d|14d`. Sono da tendência é barra empilhada (fundo em baixo, leve em cima). Nav continua com 4 tabs.  
+**Reason:** Protótipo throwaway validou leitura sem clique e distinção leve/fundo; cartão único que desaparece não serve.  
+**Trade-off:** Duas rotas extra; o 💪 continua só em `entries` (AD-006).  
+**Impact:** `HealthPulseCard`, `lib/health-trend.ts`, query `getHealthDaysBetween`.  
 **Status:** active
 
 ### AD-005: Pure functions extraídas para testabilidade (2026-04-20)

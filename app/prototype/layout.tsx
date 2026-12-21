@@ -14,7 +14,8 @@ export default function PrototypeLayout({
     <div
       className={inter.className}
       style={{
-        height: "100%",
+        minHeight: "100dvh",
+        height: "100dvh",
         background: "#0B0B0C",
         colorScheme: "dark",
       }}

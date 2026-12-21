@@ -9,7 +9,14 @@ export default function LandingPage() {
       className="flex min-h-svh flex-col justify-end px-6 pb-12 pt-8 outline-none sm:justify-center sm:pb-16"
     >
       <div className="landing-reveal mb-10 flex items-start gap-4">
-        <BrandMark className="mt-1 shrink-0 text-primary" aria-hidden />
+        <img
+          src="/icons/dt-192.png"
+          alt=""
+          width={56}
+          height={56}
+          className="mt-1 size-14 shrink-0 rounded-xl"
+          aria-hidden
+        />
         <div className="min-w-0 text-left">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary/90">
             Hábitos, sem julgamento
@@ -47,41 +54,6 @@ export default function LandingPage() {
         </form>
       </div>
     </main>
-  );
-}
-
-function BrandMark({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      width="44"
-      height="52"
-      viewBox="0 0 44 52"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden
-    >
-      <path
-        d="M22 4c-8 10-14 22-14 34 0 6 6 10 14 10s14-4 14-10c0-12-6-24-14-34z"
-        stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M22 14v18"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14 26h16"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-    </svg>
   );
 }
 

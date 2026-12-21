@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { WeightCard } from "./weight-card";
 import { StreakBar } from "./streak-bar";
 import { DailyLog } from "./daily-log";
@@ -13,6 +13,7 @@ interface HomeClientWrapperProps {
   initialEntries: Entry[];
   date: string;
   exerciseStreak?: number;
+  belowMetrics?: ReactNode;
 }
 
 export function HomeClientWrapper({
@@ -21,13 +22,14 @@ export function HomeClientWrapper({
   initialEntries,
   date,
   exerciseStreak,
+  belowMetrics,
 }: HomeClientWrapperProps) {
   const [todayWeight, setTodayWeight] = useState(initialTodayWeight);
   const [editingWeight, setEditingWeight] = useState(false);
   const isToday = date === new Date().toISOString().slice(0, 10);
 
   return (
-    <>
+    <div className="flex flex-col gap-5">
       <div
         className={
           exerciseStreak != null ? "grid grid-cols-2 gap-2" : undefined
@@ -43,6 +45,7 @@ export function HomeClientWrapper({
           isToday={isToday}
         />
       </div>
+      {belowMetrics}
       <DailyLog
         initialEntries={initialEntries}
         date={date}
@@ -59,6 +62,6 @@ export function HomeClientWrapper({
         }}
         onDelete={() => setTodayWeight(null)}
       />
-    </>
+    </div>
   );
 }

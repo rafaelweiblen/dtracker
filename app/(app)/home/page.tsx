@@ -59,13 +59,18 @@ export default async function HomePage({
       </div>
 
       <div className="home-section-reveal home-section-reveal-delay-2 mt-4 flex flex-col gap-5">
-        <HealthPulseCard view={healthDayToView(healthDay)} />
         <HomeClientWrapper
           initialTodayWeight={weightData.today}
           previousWeight={weightData.previous}
           initialEntries={entries}
           date={today}
           exerciseStreak={streaks.exerciseStreak}
+          belowMetrics={
+            <HealthPulseCard
+              view={healthDayToView(healthDay)}
+              date={today}
+            />
+          }
         />
       </div>
     </div>

@@ -6,8 +6,28 @@ export type HealthPulseView = {
   hrMinBpm: number | null;
   hrMaxBpm: number | null;
   sleepMinutes: number | null;
+  sleepLightMinutes: number | null;
+  sleepDeepMinutes: number | null;
+  sleepNapMinutes: number | null;
   sessions: HealthSessionInput[];
 };
+
+/** Health Connect ExerciseSessionRecord.exerciseType */
+const SESSION_TITLES: Record<number, string> = {
+  0: "Outro",
+  8: "Bicicleta",
+  9: "Bicicleta estática",
+  56: "Corrida",
+  57: "Corrida",
+};
+
+export function sessionTitle(exerciseType: number): string {
+  return SESSION_TITLES[exerciseType] ?? "Outro";
+}
+
+export function formatMetricOrEmpty(value: string | null): string {
+  return value ?? "sem dados";
+}
 
 export function parseHealthSessionsJson(raw: string): HealthSessionInput[] {
   try {
@@ -75,6 +95,9 @@ export function healthDayToView(row: {
   hrMinBpm: number | null;
   hrMaxBpm: number | null;
   sleepMinutes: number | null;
+  sleepLightMinutes?: number | null;
+  sleepDeepMinutes?: number | null;
+  sleepNapMinutes?: number | null;
   sessionsJson: string;
 } | null): HealthPulseView | null {
   if (!row) return null;
@@ -84,6 +107,9 @@ export function healthDayToView(row: {
     hrMinBpm: row.hrMinBpm,
     hrMaxBpm: row.hrMaxBpm,
     sleepMinutes: row.sleepMinutes,
+    sleepLightMinutes: row.sleepLightMinutes ?? null,
+    sleepDeepMinutes: row.sleepDeepMinutes ?? null,
+    sleepNapMinutes: row.sleepNapMinutes ?? null,
     sessions: parseHealthSessionsJson(row.sessionsJson),
   };
 }

@@ -72,6 +72,10 @@ Bolha: `IconBubble` — `size-10 rounded-lg bg-secondary text-primary`. Água us
 
 Mapeamento: Início `House`, Calendário `CalendarBlank`, Peso `Scales`, Ajustes `Gear`, Exercício `Barbell`, Água `Drop`.
 
+## Pulseira
+
+Quatro quadrantes (Passos, Calorias, Sono, Pulso) abaixo de peso e sequência. Métrica ausente = título + `sem dados`. Detalhe em `/health/[date]`; tendência em `/health/trend`. Sem 5.ª tab.
+
 ## Bottom Navigation
 
 4 itens: Início, Calendário, Peso, Ajustes. Activo = `#E50914`. Fundo `bg-card/90` + blur.
@@ -89,5 +93,4 @@ Mapeamento: Início `House`, Calendário `CalendarBlank`, Peso `Scales`, Ajustes
 - Vermelho da marca para mensagens de erro
 - Fraunces / Nunito
 - Copy de eventos / ingressos
-- Passos / Health Connect na PWA (ainda não há fonte)
 - Side-stripe borders, gradient text

@@ -1,9 +1,12 @@
 import { auth } from "@/auth";
 import { getExerciseRecordDates, getMonthSummary } from "@/db/queries/entries";
+import { getHealthDay } from "@/db/queries/health-days";
 import { getWeightsBetweenDates } from "@/db/queries/weights";
 import { CalendarView } from "@/components/calendar-view";
+import { HealthPulseCard } from "@/components/health-pulse-card";
 import { DateSync } from "@/components/date-sync";
 import { computeCalendarStrip } from "@/lib/calendar-strip";
+import { healthDayToView } from "@/lib/health-pulse-format";
 import { addDaysIso } from "@/lib/weight-seven-day-chart";
 import { redirect } from "next/navigation";
 
@@ -26,10 +29,11 @@ export default async function CalendarPage({
   const month =
     rawMonth && /^\d{4}-\d{2}$/.test(rawMonth) ? rawMonth : currentMonth;
 
-  const [summary, weights, exerciseDates] = await Promise.all([
+  const [summary, weights, exerciseDates, healthDay] = await Promise.all([
     getMonthSummary(session.user.id, month),
     getWeightsBetweenDates(session.user.id, addDaysIso(today, -7), today),
     getExerciseRecordDates(session.user.id),
+    getHealthDay(session.user.id, today),
   ]);
   const { sma7, exercise } = computeCalendarStrip({
     today,
@@ -50,6 +54,7 @@ export default async function CalendarPage({
         sma7Caption={sma7}
         exerciseCaption={exercise}
       />
+      <HealthPulseCard view={healthDayToView(healthDay)} date={today} />
     </div>
   );
 }

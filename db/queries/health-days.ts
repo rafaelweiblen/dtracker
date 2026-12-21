@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq, gte, lte } from "drizzle-orm";
 import { db } from "@/db";
 import { healthDays, type HealthDay } from "@/db/schema";
 import type { HealthDayInput } from "@/lib/health-sync";
@@ -67,4 +67,22 @@ export async function getHealthDay(
     .where(and(eq(healthDays.userId, userId), eq(healthDays.date, date)))
     .limit(1);
   return row ?? null;
+}
+
+export async function getHealthDaysBetween(
+  userId: string,
+  from: string,
+  to: string
+): Promise<HealthDay[]> {
+  return db
+    .select()
+    .from(healthDays)
+    .where(
+      and(
+        eq(healthDays.userId, userId),
+        gte(healthDays.date, from),
+        lte(healthDays.date, to)
+      )
+    )
+    .orderBy(asc(healthDays.date));
 }

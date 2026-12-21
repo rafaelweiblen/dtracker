@@ -5,7 +5,7 @@
 **Unit:** Vitest 4.1.4 (node environment)  
 **Integration:** none  
 **E2E:** none  
-**Coverage:** not configured
+**Coverage:** `@vitest/coverage-v8` — `pnpm test:coverage`; limiares 100% em `lib/health-pulse-format.ts` e `lib/health-trend.ts`
 
 ## Test Organization
 
@@ -59,9 +59,9 @@ Not present.
 
 ## Coverage Targets
 
-**Current:** not measured  
-**Goals:** not documented  
-**Enforcement:** none
+**Current:** 100% lines/functions/branches/statements em `lib/health-pulse-format.ts` e `lib/health-trend.ts`  
+**Goals:** manter 100% nesses módulos da pulseira  
+**Enforcement:** `vitest.config.ts` `coverage.thresholds` + CI `pnpm test:coverage`
 
 ## Test Coverage Matrix
 
@@ -70,6 +70,7 @@ Not present.
 | Pure query helpers (`computeStreaks`, `computeMonthSummary`) | unit | `db/queries/*.test.ts` | `pnpm test` |
 | Pure component logic (`DayCell` state) | unit | `components/*.test.ts` | `pnpm test` |
 | Offline queue logic | unit | `hooks/*.test.ts` | `pnpm test` |
+| Pulseira format + tendência | unit | `lib/health-pulse-format.test.ts`, `lib/health-trend.test.ts` | `pnpm test:coverage` |
 | Server Actions (`createEntry`, etc.) | none | — | — |
 | DB queries (`getEntriesForDate`, `getStreaks`) | none | — | — |
 | React components (rendering, interactions) | none | — | — |
@@ -88,4 +89,4 @@ Not present.
 |---|---|---|
 | Quick | After changes to pure logic functions | `pnpm test` |
 | Full | No integration/E2E available | `pnpm test` |
-| Build | After phase completion | `pnpm build` |
+| Build | After phase completion | `pnpm test:coverage` && `pnpm tsc --noEmit` && `pnpm build` |

@@ -72,7 +72,7 @@ Credenciais Turso em produção: Vercel → Project → Settings → Environment
 **Implementation:** `next.config.ts` → `withSerwistInit({ swSrc: "app/sw.ts", swDest: "public/sw.js" })`  
 **Disabled in development:** `disable: process.env.NODE_ENV === "development"`  
 **Manifest:** `public/manifest.webmanifest`  
-**Icons:** `public/icons/icon-192.png`, `public/icons/icon-512.png`
+**Icons:** `public/icons/dt-192.png`, `public/icons/dt-512.png`, `public/icons/dt-maskable-512.png`, `public/icons/apple-touch-icon.png`
 
 ## Offline Queue
 
