@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import { MonthGrid } from "./month-grid";
 import type { DaySummary } from "@/db/queries/entries";
 
@@ -21,8 +22,9 @@ function nextMonth(ym: string) {
 
 function formatMonthTitle(ym: string) {
   const [year, month] = ym.split("-").map(Number);
-  return new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" })
+  const raw = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric" })
     .format(new Date(year, month - 1, 1));
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 
 function splitCaption(full: string): { value: string; label: string | null } {
@@ -83,19 +85,19 @@ export function CalendarView({
           type="button"
           onClick={() => navigate(prevMonth(month))}
           aria-label="Mês anterior"
-          className="rounded-lg p-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/40"
+          className="grid size-10 place-items-center rounded-lg bg-secondary outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <ChevronLeft size={18} aria-hidden />
+          <CaretLeft size={iconSize.md} weight="bold" aria-hidden />
         </button>
-        <h2 className="text-base font-semibold capitalize">{title}</h2>
+        <h2 className="text-base font-semibold">{title}</h2>
         <button
           type="button"
           onClick={() => navigate(nextMonth(month))}
           disabled={isCurrentMonth}
           aria-label="Próximo mês"
-          className="rounded-lg p-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-30"
+          className="grid size-10 place-items-center rounded-lg bg-secondary outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-30"
         >
-          <ChevronRight size={18} aria-hidden />
+          <CaretRight size={iconSize.md} weight="bold" aria-hidden />
         </button>
       </div>
 

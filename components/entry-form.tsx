@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState, useTransition } from "react";
-import { ChevronDown, ChevronLeft, WifiOff, Dumbbell } from "lucide-react";
+import { CaretDown, CaretLeft, WifiSlash, Barbell } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { createEntry } from "@/app/actions/entries";
 import type { Entry } from "@/db/schema";
@@ -107,15 +108,15 @@ export function EntryForm({
               aria-label="Voltar"
               className="rounded-lg p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
             >
-              <ChevronLeft size={20} />
+              <CaretLeft size={iconSize.md} weight="bold" />
             </button>
           )}
           <p className="font-medium">
-            <Dumbbell size={16} className="inline-block text-primary" aria-hidden /> Fiz exercício
+            <Barbell size={iconSize.sm} weight="fill" className="inline-block text-primary" aria-hidden /> Fiz exercício
           </p>
           {!isOnline && (
             <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
-              <WifiOff size={12} aria-hidden /> offline
+              <WifiSlash size={12} weight="regular" aria-hidden /> offline
             </span>
           )}
         </div>
@@ -129,7 +130,7 @@ export function EntryForm({
           className="flex w-fit items-center gap-1 rounded-lg text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           {formatDateLabel(selectedDate)}
-          <ChevronDown size={14} aria-hidden />
+          <CaretDown size={iconSize.sm} weight="bold" aria-hidden />
         </button>
 
         <div className="flex flex-col gap-1">

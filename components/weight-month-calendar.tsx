@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import {
   WEEKDAYS,
@@ -55,6 +56,8 @@ export function WeightMonthCalendar({
   const weights = visibleWeights(byMonth, month);
   const cells = monthCells(month);
   const nextDisabled = isNextMonthDisabled(month, today);
+  const monthTitle = formatMonthTitle(month);
+  const monthHeading = monthTitle.charAt(0).toUpperCase() + monthTitle.slice(1);
 
   return (
     <div className="mt-2 flex flex-col gap-3 border-t border-border/70 pt-4">
@@ -65,11 +68,9 @@ export function WeightMonthCalendar({
           aria-label="Mês anterior"
           className="rounded-lg p-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <ChevronLeft size={18} aria-hidden />
+          <CaretLeft size={iconSize.md} weight="bold" aria-hidden />
         </button>
-        <h2 className="text-base font-semibold capitalize">
-          {formatMonthTitle(month)}
-        </h2>
+        <h2 className="text-base font-semibold">{monthHeading}</h2>
         <button
           type="button"
           onClick={() => void navigate(nextMonth(monthRef.current))}
@@ -77,7 +78,7 @@ export function WeightMonthCalendar({
           aria-label="Próximo mês"
           className="rounded-lg p-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-30"
         >
-          <ChevronRight size={18} aria-hidden />
+          <CaretRight size={iconSize.md} weight="bold" aria-hidden />
         </button>
       </div>
 
@@ -105,12 +106,16 @@ export function WeightMonthCalendar({
               <div
                 key={cell.key}
                 className={cn(
-                  "flex min-h-12 flex-col items-center justify-center rounded-lg px-0.5 py-1",
-                  isToday && "ring-2 ring-primary",
+                  "flex min-h-12 flex-col items-center justify-center rounded-xl px-0.5 py-1",
+                  isToday && "bg-primary text-primary-foreground glow-crimson",
                   isFuture && "opacity-30"
                 )}
               >
-                <span className="text-[11px] text-muted-foreground">{day}</span>
+                <span
+                  className={`text-[11px] ${isToday ? "text-primary-foreground/80" : "text-muted-foreground"}`}
+                >
+                  {day}
+                </span>
                 <span className="text-[11px] font-semibold tabular-nums leading-none">
                   {weightLabel}
                 </span>

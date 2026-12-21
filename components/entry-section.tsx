@@ -1,6 +1,7 @@
 "use client";
 
-import { Dumbbell } from "lucide-react";
+import { Barbell } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import type { Entry } from "@/db/schema";
 import { EntryCard } from "./entry-card";
 
@@ -20,9 +21,9 @@ export function EntrySection({ entries, onEdit, onDelete }: EntrySectionProps) {
     <section className="flex flex-col gap-2.5" aria-labelledby="section-exercise">
       <h2
         id="section-exercise"
-        className="flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-muted-foreground"
+        className="flex items-center gap-2 text-[22px] font-semibold tracking-tight text-foreground"
       >
-        <Dumbbell size={14} className="text-primary" aria-hidden />
+        <Barbell size={iconSize.md} weight="regular" className="text-primary" aria-hidden />
         Exercícios
       </h2>
       {entries.length === 0 ? (

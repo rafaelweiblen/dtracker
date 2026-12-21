@@ -40,7 +40,10 @@ export default async function CalendarPage({
   return (
     <div className="flex flex-col gap-4 p-4">
       <DateSync serverDate={today} />
-      <h1 className="text-xl font-semibold">Calendário</h1>
+      <header className="space-y-1">
+        <p className="kicker">Hábitos</p>
+        <h1 className="text-display-home">Calendário</h1>
+      </header>
       <CalendarView
         initialSummary={summary}
         today={today}

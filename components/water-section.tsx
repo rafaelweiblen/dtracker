@@ -1,6 +1,7 @@
 "use client";
 
-import { Droplets } from "lucide-react";
+import { Drop } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import type { Entry } from "@/db/schema";
 import { WaterCard } from "./water-card";
 
@@ -21,9 +22,9 @@ export function WaterSection({ entries, onDelete }: WaterSectionProps) {
     <section className="flex flex-col gap-2.5" aria-labelledby="section-water">
       <h2
         id="section-water"
-        className="flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-muted-foreground"
+        className="flex items-center gap-2 text-[22px] font-semibold tracking-tight text-foreground"
       >
-        <Droplets size={14} className="text-sky-600 dark:text-sky-400" aria-hidden />
+        <Drop size={iconSize.md} weight="regular" className="text-sky-400" aria-hidden />
         Água
         <span className="font-normal text-muted-foreground/80">({entries.length})</span>
       </h2>

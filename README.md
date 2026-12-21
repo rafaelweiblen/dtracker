@@ -6,7 +6,7 @@ Workflow em [`.github/workflows/ci.yml`](.github/workflows/ci.yml). [Dependabot]
 
 ## Direção visual
 
-[design-direction.md](design-direction.md) — tom orgânico/wellness; tipografia **Fraunces** + **Nunito**; cores via tokens (`primary` / `destructive`), neutros matizados em OKLCH.
+[design-direction.md](design-direction.md) — dark crimson; tipografia **Inter**; acento `#E50914`; verde só para sucesso.
 
 ## Getting Started
 
@@ -26,7 +26,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-Tipografia carregada com [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) (Fraunces + Nunito).
+Tipografia carregada com [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) (Inter).
 
 ## Learn More
 

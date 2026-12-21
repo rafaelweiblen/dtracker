@@ -43,15 +43,18 @@ export function DayCell({
   const inner = (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-0.5 size-8 rounded-lg text-sm",
-        isToday && "font-semibold ring-2 ring-primary",
-        isFuture && "opacity-30"
+        "flex size-10 flex-col items-center justify-center gap-0.5 rounded-full text-sm",
+        isToday && "bg-primary font-semibold text-primary-foreground glow-crimson",
+        isFuture && "opacity-40"
       )}
     >
       <span>{day}</span>
       <div className="flex gap-0.5">
         {hasExercise && (
-          <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+          <span
+            className={`size-1.5 rounded-full ${isToday ? "bg-primary-foreground" : "bg-primary"}`}
+            aria-hidden
+          />
         )}
         {hasWater && (
           <span className="size-1.5 rounded-full bg-sky-500" aria-hidden />

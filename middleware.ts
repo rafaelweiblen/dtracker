@@ -13,6 +13,7 @@ function isPublicAssetOrSeoRoute(pathname: string): boolean {
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
     pathname === "/sw.js" ||
+    pathname === "/design-system.html" ||
     pathname.startsWith("/icons/")
   ) {
     return true;
@@ -24,6 +25,14 @@ const authMiddleware = auth((req) => {
   const pathname = req.nextUrl.pathname;
 
   if (isPublicAssetOrSeoRoute(pathname)) {
+    return NextResponse.next();
+  }
+
+  // Throwaway design prototype — never in production.
+  if (pathname.startsWith("/prototype")) {
+    if (process.env.NODE_ENV === "production") {
+      return NextResponse.redirect(new URL("/", req.url));
+    }
     return NextResponse.next();
   }
 
@@ -59,6 +68,6 @@ export default function middleware(
 
 export const config = {
   matcher: [
-    "/((?!api/auth|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|sw\\.js|icons/|.*\\.(?:png|svg|ico|webp|jpg|jpeg|gif)$).*)",
+    "/((?!api/auth|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|sw\\.js|icons/|.*\\.(?:png|svg|ico|webp|jpg|jpeg|gif|html)$).*)",
   ],
 };

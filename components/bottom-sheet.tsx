@@ -49,12 +49,12 @@ export function BottomSheet({
       <div
         id={panelId}
         className={cn(
-          "max-h-[85dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl border-t border-border/60 bg-background px-4 pb-safe-or-4 pt-4 shadow-xl",
+          "max-h-[85dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl border-t border-border bg-card px-4 pb-safe-or-4 pt-4",
           className
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-primary/25" aria-hidden />
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-border" aria-hidden />
         {children}
       </div>
     </dialog>

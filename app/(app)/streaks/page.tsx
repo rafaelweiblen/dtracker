@@ -3,7 +3,8 @@ import { getStreakHistory } from "@/db/queries/entries";
 import type { StreakRun } from "@/db/queries/entries";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Dumbbell, Trophy } from "lucide-react";
+import { ArrowLeft, Barbell, Trophy } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 
 function formatDateRange(startDate: string, endDate: string): string {
   const fmt = (iso: string) =>
@@ -17,7 +18,7 @@ const medals = ["🥇", "🥈", "🥉"];
 
 function RankingItem({ run, position }: { run: StreakRun; position: number }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
+    <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
       <span className="text-2xl">{medals[position]}</span>
       <div className="flex flex-1 flex-col gap-0.5">
         <span className="text-xs text-muted-foreground">
@@ -25,8 +26,17 @@ function RankingItem({ run, position }: { run: StreakRun; position: number }) {
         </span>
       </div>
       <div className="flex items-center gap-1.5">
-        <span className="text-2xl font-bold leading-none text-primary">{run.length}</span>
-        <Dumbbell size={18} className="text-primary" aria-hidden />
+        <span
+          className={`text-2xl font-bold leading-none ${position === 0 ? "text-primary" : "text-muted-foreground"}`}
+        >
+          {run.length}
+        </span>
+        <Barbell
+          size={iconSize.md}
+          weight={position === 0 ? "fill" : "regular"}
+          className={position === 0 ? "text-primary" : "text-muted-foreground"}
+          aria-hidden
+        />
       </div>
     </div>
   );
@@ -57,19 +67,19 @@ export default async function StreaksPage({
           aria-label="Voltar ao início"
           className="rounded-lg p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <ArrowLeft size={20} aria-hidden />
+          <ArrowLeft size={iconSize.md} weight="bold" aria-hidden />
         </Link>
-        <h1 className="text-2xl font-bold">Ranking de Sequências</h1>
+        <h1 className="text-display-home">Sequências</h1>
       </div>
 
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Trophy size={16} className="text-primary" aria-hidden />
+        <Trophy size={iconSize.sm} weight="fill" className="text-primary" aria-hidden />
         <span>Top 3 maiores sequências de exercício</span>
       </div>
 
       {history.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-16 text-center">
-          <Dumbbell size={32} className="text-muted-foreground" />
+          <Barbell size={32} weight="regular" className="text-muted-foreground" />
           <p className="text-sm text-muted-foreground">Nenhuma sequência registrada ainda</p>
         </div>
       ) : (

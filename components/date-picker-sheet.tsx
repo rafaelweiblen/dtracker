@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import { BottomSheet } from "./bottom-sheet";
 import { cn } from "@/lib/utils";
 
@@ -99,10 +100,10 @@ export function DatePickerSheet({
           onClose();
         }}
         className={cn(
-          "flex items-center justify-center size-9 rounded-lg text-sm transition-colors",
+          "flex size-9 items-center justify-center rounded-full text-sm transition-colors",
           isFuture && "opacity-30 cursor-not-allowed",
-          isSelected && "bg-primary font-semibold text-primary-foreground",
-          !isSelected && isToday && "font-semibold ring-2 ring-primary",
+          isSelected && "bg-primary font-semibold text-primary-foreground glow-crimson",
+          !isSelected && isToday && "font-semibold ring-1 ring-primary",
           !isSelected && !isFuture && "hover:bg-muted active:bg-muted"
         )}
       >
@@ -121,7 +122,7 @@ export function DatePickerSheet({
             aria-label="Mês anterior"
             className="rounded-lg p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
           >
-            <ChevronLeft size={20} />
+            <CaretLeft size={iconSize.md} weight="bold" />
           </button>
           <span className="text-sm font-semibold">
             {MONTHS_PT[viewMonth - 1]} {viewYear}
@@ -136,7 +137,7 @@ export function DatePickerSheet({
               !canGoToNextMonth && "opacity-30 cursor-not-allowed"
             )}
           >
-            <ChevronRight size={20} />
+            <CaretRight size={iconSize.md} weight="bold" />
           </button>
         </div>
 

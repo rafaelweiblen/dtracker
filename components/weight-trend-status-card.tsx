@@ -1,4 +1,5 @@
-import { TrendingDown, TrendingUp, PauseCircle, AlertCircle } from "lucide-react";
+import { TrendDown, TrendUp, Pause, WarningCircle } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import type { WeightTrendBundle } from "@/lib/weight-trend/types";
 import { formatGoalDatePt } from "@/lib/weight-trend/goal-crossing";
@@ -52,7 +53,7 @@ export function WeightTrendStatusCard({
   const weeklyRemaining = Math.max(0, WEEKLY_TREND_DAYS - consecutiveDaysAtAnchor);
 
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-border/90 bg-card px-3.5 py-3 shadow-sm shadow-black/[0.03]">
+    <div className="flex flex-col gap-2 rounded-2xl border border-border bg-card px-3.5 py-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-xs font-medium text-muted-foreground">Tendência (SMA-7)</p>
@@ -60,20 +61,20 @@ export function WeightTrendStatusCard({
             <div
               className={cn(
                 "mt-1 flex items-center gap-1.5 text-sm font-semibold tabular-nums",
-                deltaWeekKg > 0 ? "text-destructive" : "text-primary"
+                deltaWeekKg > 0 ? "text-destructive" : "text-success"
               )}
             >
               {deltaWeekKg > 0 ? (
-                <TrendingUp size={16} aria-hidden />
+                <TrendUp size={iconSize.sm} weight="bold" aria-hidden />
               ) : (
-                <TrendingDown size={16} aria-hidden />
+                <TrendDown size={iconSize.sm} weight="bold" aria-hidden />
               )}
               <span>{formatDelta(deltaWeekKg)}</span>
             </div>
           ) : trendState === "paused" || gapPaused ? (
             <div className="mt-1 flex flex-col gap-1 text-sm text-muted-foreground">
               <div className="flex items-center gap-1.5">
-                <PauseCircle size={16} aria-hidden />
+                <Pause size={iconSize.sm} weight="fill" aria-hidden />
                 <span>Tendência em pausa — registe peso nos próximos dias</span>
               </div>
               <span className="text-xs">
@@ -83,7 +84,7 @@ export function WeightTrendStatusCard({
             </div>
           ) : (
             <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-              <AlertCircle size={16} aria-hidden />
+              <WarningCircle size={iconSize.sm} weight="fill" aria-hidden />
               <span>
                 {insufficientReason?.message ??
                   "Dados insuficientes para calcular a tendência."}

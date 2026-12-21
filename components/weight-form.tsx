@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState, useTransition, useEffect } from "react";
-import { ChevronDown, ChevronLeft, Scale } from "lucide-react";
+import { CaretDown, CaretLeft, Scales } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { upsertWeight } from "@/app/actions/weight";
 import { DatePickerSheet } from "./date-picker-sheet";
@@ -76,11 +77,11 @@ export function WeightForm({ onSuccess, onBack, initialWeight, date }: WeightFor
             aria-label="Voltar"
             className="rounded-lg p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
           >
-            <ChevronLeft size={20} />
+            <CaretLeft size={iconSize.md} weight="bold" />
           </button>
         )}
         <p className="font-medium">
-          <Scale size={16} className="mr-1 inline-block text-primary" aria-hidden />
+          <Scales size={iconSize.sm} weight="fill" className="mr-1 inline-block text-primary" aria-hidden />
           Peso do dia
         </p>
       </div>
@@ -94,7 +95,7 @@ export function WeightForm({ onSuccess, onBack, initialWeight, date }: WeightFor
         className="flex w-fit items-center gap-1 rounded-lg text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
       >
         {formatDateLabel(selectedDate)}
-        <ChevronDown size={14} aria-hidden />
+        <CaretDown size={iconSize.sm} weight="bold" aria-hidden />
       </button>
 
       <div className="flex flex-col gap-1">

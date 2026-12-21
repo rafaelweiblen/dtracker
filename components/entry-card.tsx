@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { PencilSimple, Trash, Barbell, CloudArrowUp } from "@phosphor-icons/react/ssr";
+import { IconBubble, iconSize } from "@/components/ui/icon";
 import type { Entry } from "@/db/schema";
 import { cn } from "@/lib/utils";
 
@@ -48,7 +49,7 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-border/90 shadow-sm shadow-black/[0.02]"
+      className="relative overflow-hidden rounded-2xl border border-border"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onMouseEnter={() => setHoverVisible(true)}
@@ -64,7 +65,7 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
           className="flex w-16 items-center justify-center bg-muted text-foreground focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Editar"
         >
-          <Pencil size={18} aria-hidden />
+          <PencilSimple size={iconSize.md} weight="regular" aria-hidden />
         </button>
         <button
           type="button"
@@ -72,7 +73,7 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
           className="flex w-16 items-center justify-center bg-destructive/15 text-destructive focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Excluir"
         >
-          <Trash2 size={18} aria-hidden />
+          <Trash size={iconSize.md} weight="regular" aria-hidden />
         </button>
       </div>
 
@@ -83,15 +84,17 @@ export function EntryCard({ entry, onEdit, onDelete }: EntryCardProps) {
         )}
         onClick={() => actionsVisible && setActionsVisible(false)}
       >
-        <div className="flex flex-1 flex-col gap-1 overflow-hidden">
-          <span className="self-start rounded-full border border-primary/25 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
-            Exercício
-          </span>
-          <p className="break-words text-sm leading-snug">{entry.description}</p>
+        <IconBubble>
+          <Barbell size={iconSize.md} weight="regular" />
+        </IconBubble>
+        <div className="flex min-w-0 flex-1 flex-col gap-1 overflow-hidden">
+          <p className="break-words text-sm font-semibold leading-snug">{entry.description}</p>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{formatDateTime(entry.createdAt)}</span>
             {entry.edited && <span>· editado</span>}
-            {entry.pendingSync && <span aria-hidden>· ⏳</span>}
+            {entry.pendingSync && (
+              <CloudArrowUp size={iconSize.sm} weight="regular" aria-label="A sincronizar" />
+            )}
           </div>
         </div>
       </div>

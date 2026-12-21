@@ -4,7 +4,8 @@ import { useEffect, useId, useState, useTransition } from "react";
 import { BottomSheet } from "./bottom-sheet";
 import { updateEntry } from "@/app/actions/entries";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, Dumbbell } from "lucide-react";
+import { CaretLeft, Barbell } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import type { Entry } from "@/db/schema";
 import { cn } from "@/lib/utils";
 
@@ -59,10 +60,10 @@ export function EditBottomSheet({ entry, onClose }: EditBottomSheetProps) {
             aria-label="Fechar"
             className="rounded-lg p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
           >
-            <ChevronLeft size={20} />
+            <CaretLeft size={iconSize.md} weight="bold" />
           </button>
           <p className="font-medium">
-            <Dumbbell size={16} className="inline-block text-primary" aria-hidden /> Editar exercício
+            <Barbell size={iconSize.sm} weight="fill" className="inline-block text-primary" aria-hidden /> Editar exercício
           </p>
         </div>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { WeightCard } from "./weight-card";
+import { StreakBar } from "./streak-bar";
 import { DailyLog } from "./daily-log";
 import { EditWeightBottomSheet } from "./edit-weight-bottom-sheet";
 import type { Entry } from "@/db/schema";
@@ -11,6 +12,7 @@ interface HomeClientWrapperProps {
   previousWeight: number | null;
   initialEntries: Entry[];
   date: string;
+  exerciseStreak?: number;
 }
 
 export function HomeClientWrapper({
@@ -18,6 +20,7 @@ export function HomeClientWrapper({
   previousWeight,
   initialEntries,
   date,
+  exerciseStreak,
 }: HomeClientWrapperProps) {
   const [todayWeight, setTodayWeight] = useState(initialTodayWeight);
   const [editingWeight, setEditingWeight] = useState(false);
@@ -25,12 +28,21 @@ export function HomeClientWrapper({
 
   return (
     <>
-      <WeightCard
-        weight={todayWeight}
-        previousWeight={previousWeight}
-        onEdit={() => setEditingWeight(true)}
-        isToday={isToday}
-      />
+      <div
+        className={
+          exerciseStreak != null ? "grid grid-cols-2 gap-2" : undefined
+        }
+      >
+        {exerciseStreak != null ? (
+          <StreakBar exerciseStreak={exerciseStreak} />
+        ) : null}
+        <WeightCard
+          weight={todayWeight}
+          previousWeight={previousWeight}
+          onEdit={() => setEditingWeight(true)}
+          isToday={isToday}
+        />
+      </div>
       <DailyLog
         initialEntries={initialEntries}
         date={date}

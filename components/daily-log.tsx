@@ -8,7 +8,8 @@ import { WaterSection } from "./water-section";
 import { EditBottomSheet } from "./edit-bottom-sheet";
 import { LogFAB } from "./log-fab";
 import { useSyncQueue } from "@/hooks/use-sync-queue";
-import { Plus } from "lucide-react";
+import { Plus } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 
 interface DailyLogProps {
   initialEntries: Entry[];
@@ -40,12 +41,19 @@ export function DailyLog({ initialEntries, date, readOnly = false, currentWeight
   return (
     <div className="relative flex flex-col gap-8 pb-24">
       {isEmpty ? (
-        <div className="rounded-2xl border border-dashed border-primary/30 bg-primary/[0.06] px-5 py-10">
-          <p className="font-display text-lg font-medium tracking-tight text-foreground">
+        <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-10">
+          <p className="text-lg font-semibold tracking-tight text-foreground">
             Comece pelo primeiro registro
           </p>
           <p className="mt-2 max-w-[17rem] text-sm leading-relaxed text-muted-foreground">
-            Use o botão <Plus className="mx-0.5 inline size-3.5 align-text-bottom text-primary" aria-hidden /> no canto inferior direito para registrar um exercício, água ou peso. Os registros aparecem aqui por dia.
+            Use o botão{" "}
+            <Plus
+              className="mx-0.5 inline align-text-bottom text-primary"
+              size={iconSize.sm}
+              weight="bold"
+              aria-hidden
+            />{" "}
+            no canto inferior direito para registrar um exercício, água ou peso. Os registros aparecem aqui por dia.
           </p>
         </div>
       ) : (

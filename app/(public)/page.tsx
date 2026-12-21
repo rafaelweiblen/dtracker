@@ -39,7 +39,7 @@ export default function LandingPage() {
           <Button
             type="submit"
             size="lg"
-            className="h-12 w-full max-w-[22rem] gap-3 px-6 text-base shadow-md shadow-primary/15"
+            className="h-12 w-full max-w-[22rem] gap-3 rounded-xl px-6 text-base glow-crimson"
           >
             <GoogleIcon />
             Entrar com Google

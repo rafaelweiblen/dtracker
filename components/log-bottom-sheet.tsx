@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { Dumbbell, Scale, Droplets } from "lucide-react";
+import { Barbell, Scales, Drop } from "@phosphor-icons/react/ssr";
+import { IconBubble, iconSize } from "@/components/ui/icon";
 import { BottomSheet } from "./bottom-sheet";
 import { EntryForm } from "./entry-form";
 import { WeightForm } from "./weight-form";
@@ -89,7 +90,7 @@ export function LogBottomSheet({
     <BottomSheet open={open} onClose={handleClose}>
       {selectedMode === null ? (
         <div className="flex flex-col gap-3 pb-2">
-          <p className="font-display text-center text-base font-medium text-foreground">
+          <p className="text-center text-[22px] font-semibold text-foreground">
             O que você quer registrar?
           </p>
           <p className="text-center text-xs text-muted-foreground">
@@ -98,12 +99,14 @@ export function LogBottomSheet({
           <button
             type="button"
             onClick={() => setSelectedMode("exercise")}
-            className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/[0.08] p-4 text-left transition-colors hover:bg-primary/[0.12] active:bg-primary/[0.14]"
+            className="flex items-center gap-3 rounded-xl border border-primary bg-primary p-4 text-left text-primary-foreground glow-crimson transition-colors hover:bg-primary/90 active:bg-primary/80"
           >
-            <Dumbbell size={24} className="shrink-0 text-primary" aria-hidden />
+            <IconBubble tone="onPrimary">
+              <Barbell size={iconSize.lg} weight="fill" />
+            </IconBubble>
             <div>
-              <p className="font-semibold text-primary">Fiz exercício</p>
-              <p className="text-sm text-muted-foreground">Registre o exercício feito</p>
+              <p className="font-semibold">Fiz exercício</p>
+              <p className="text-sm text-primary-foreground/80">Registre o exercício feito</p>
             </div>
           </button>
           <button
@@ -112,7 +115,9 @@ export function LogBottomSheet({
             disabled={waterPending}
             className="flex items-center gap-3 rounded-xl border border-sky-500/30 bg-sky-500/[0.08] p-4 text-left transition-colors hover:bg-sky-500/[0.12] active:bg-sky-500/[0.14] disabled:opacity-60"
           >
-            <Droplets size={24} className="shrink-0 text-sky-600 dark:text-sky-400" aria-hidden />
+            <IconBubble tone="water">
+              <Drop size={iconSize.lg} weight="regular" />
+            </IconBubble>
             <div>
               <p className="font-semibold text-sky-600 dark:text-sky-400">
                 {waterPending ? "Salvando…" : "Bebi água"}
@@ -128,9 +133,11 @@ export function LogBottomSheet({
           <button
             type="button"
             onClick={() => setSelectedMode("weight")}
-            className="flex items-center gap-3 rounded-xl border border-primary/20 bg-muted/80 p-4 text-left transition-colors hover:bg-muted active:bg-muted"
+            className="flex items-center gap-3 rounded-xl border border-border bg-secondary p-4 text-left transition-colors hover:bg-muted active:bg-muted"
           >
-            <Scale size={24} className="shrink-0 text-primary" aria-hidden />
+            <IconBubble>
+              <Scales size={iconSize.lg} weight="regular" />
+            </IconBubble>
             <div>
               <p className="font-semibold text-foreground">Peso do dia</p>
               <p className="text-sm text-muted-foreground">Anote seu peso</p>

@@ -1,4 +1,5 @@
-import { Dumbbell } from "lucide-react";
+import { Barbell } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -11,22 +12,35 @@ export function StreakBar({ exerciseStreak }: StreakBarProps) {
     <Link
       href="/streaks"
       className={cn(
-        "flex min-h-[5.5rem] w-full flex-col justify-between rounded-2xl border border-primary/25 bg-primary/[0.07] p-3.5",
+        "flex min-h-[5.5rem] w-full flex-col justify-between rounded-2xl border border-border bg-card p-3.5",
         "transition-opacity active:opacity-85",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/90">
-          Exercício
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+          Sequência
         </span>
-        <Dumbbell size={17} className="shrink-0 text-primary" aria-hidden />
+        <Barbell
+          size={iconSize.md}
+          weight="fill"
+          className="shrink-0 text-success"
+          aria-hidden
+        />
       </div>
       <div className="flex items-baseline gap-1">
-        <span className="text-metric text-primary tabular-nums">
+        <span
+          className={
+            exerciseStreak > 0
+              ? "text-metric text-success tabular-nums"
+              : "text-metric text-muted-foreground tabular-nums"
+          }
+        >
           {exerciseStreak}
         </span>
-        <span className="text-xs text-muted-foreground">dias seguidos</span>
+        <span className="text-xs text-muted-foreground">
+          {exerciseStreak === 1 ? "dia" : "dias"}
+        </span>
       </div>
     </Link>
   );

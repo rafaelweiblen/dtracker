@@ -2,7 +2,8 @@
 
 import { signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
+import { SignOut } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 
 export function SignOutButton() {
   return (
@@ -11,7 +12,7 @@ export function SignOutButton() {
       onClick={() => signOut({ callbackUrl: "/" })}
       className="gap-2"
     >
-      <LogOut size={16} aria-hidden />
+      <SignOut size={iconSize.sm} weight="regular" aria-hidden />
       Sair
     </Button>
   );

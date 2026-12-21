@@ -1,135 +1,93 @@
 # UI Guidelines — Diet Tracker
 
-Derived from visual references in `.specs/design/references/`.
+**Produção actual:** este ficheiro (dark crimson, 2026-12-20).  
+**Origem:** [FUTURE.md](FUTURE.md) extraído dos boards em `references/future/`.
 
-## Design Philosophy
-
-Clean, minimal, mobile-first. White space is a feature, not a bug. Every element must earn its place — if removing it doesn't hurt comprehension, remove it.
+Mobile-first, tema escuro, acento vermelho como acção. Verde só para sucesso (sequência, peso a descer). Erro = `#EF4444`, distinto da marca.
 
 ## Color Palette
 
 | Token | Value | Usage |
 |---|---|---|
-| Background | `#FFFFFF` / `oklch(1 0 0)` | Page background |
-| Surface | `#F9FAFB` | Cards, sections |
-| Border | `#E5E7EB` | Card borders, dividers |
-| Text primary | `#111827` | Headings, labels |
-| Text secondary | `#6B7280` | Subtitles, metadata |
-| Text muted | `#9CA3AF` | Placeholders, disabled |
-| Accent | `#16a34a` (green-600) | Primary buttons, active states, streaks |
-| Accent light | `#dcfce7` (green-100) | Accent backgrounds, badges |
-| Destructive | `#DC2626` | Delete actions |
+| Background | `#0B0B0C` | Fundo da app |
+| Surface | `#18181A` | Cards, sheets |
+| Elevated | `#222228` | Inputs, chips inactivos, nav buttons |
+| Border | `#2E2E38` | 1px |
+| Text | `#FFFFFF` | Títulos, valores |
+| Muted | `#B4B4B4` | Meta, placeholders (≥4.5:1) |
+| Primary | `#E50914` | CTA, tab activa, dia seleccionado, FAB |
+| Glow | `#FF2A3B` | Hover / glow |
+| Success | `#22C55E` | Sequência, variação de peso negativa |
+| Destructive | `#EF4444` | Erro, apagar |
+| Info | `#3B82F6` / sky | Água |
 
-Dark mode: invert surface/text, keep accent green.
+Glow crimson (`0 0 24px rgba(229, 9, 20, 0.45)`) só em CTA / dia activo / FAB.
 
 ## Typography
 
-- **Heading (page title)**: `text-2xl font-bold` — e.g., "Hoje", "Calendário"
-- **Section title**: `text-base font-semibold`
-- **Body**: `text-sm font-normal`
-- **Caption / metadata**: `text-xs text-muted-foreground`
-- Font: system-ui / sans-serif (inherit from Next.js font setup)
-- Line height: relaxed (1.6) for body, tight (1.2) for headings
+Fonte: **Inter**.
+
+| Nível | Tamanho | Uso |
+| ----- | ------- | --- |
+| Display / KPI | 32px / `text-display-home` / `text-metric` | Títulos de página, peso, streak |
+| H2 | 22px | Secções (Exercícios, Água) |
+| Body | 14px | Descrições, formulários |
+| Small | 12px | Hora, meta |
+| Caption / kicker | 10px uppercase | “Hoje”, nav |
+
+Números: `tabular-nums`.
 
 ## Spacing
 
-- Page padding: `px-4 py-6` (16px horizontal, 24px top)
-- Card padding: `p-4` (16px all sides)
-- Between sections: `gap-4` (16px)
-- Between list items: `gap-2` (8px)
-- Bottom nav height: `64px` — add `pb-20` to page content to avoid overlap
+Grid 8px: `4 / 8 / 16 / 24 / 32`. Padding de card 16. Gap de secção 16. Nav 64px + safe area; `pb-20` no conteúdo.
 
 ## Cards
 
 ```
-rounded-2xl border border-border bg-card p-4 shadow-sm
+rounded-2xl border border-border bg-card p-4
 ```
 
-- No heavy shadows — `shadow-sm` only
-- Rounded corners: `rounded-2xl` (16px)
-- White background on light, slightly elevated on dark
-- No gradient backgrounds
+Sem `shadow-sm` cinzento. Raio 16px.
 
 ## Buttons
 
-- **Primary**: `bg-green-600 text-white rounded-xl px-4 py-3 font-semibold` — for main actions (Salvar, Adicionar)
-- **Secondary**: `border border-border bg-transparent rounded-xl px-4 py-3` — for cancel/back
-- **Destructive**: `text-destructive` text-only or outlined — never filled red for mobile
-- Size: full-width (`w-full`) for modal/sheet actions, auto for inline
+- **Primary:** `bg-primary text-primary-foreground rounded-xl h-12` + glow no FAB/login
+- **Secondary:** outline / `bg-secondary`
+- **Destructive:** `text-destructive` — nunca usar o vermelho da marca para erro
+- FAB: círculo 56px, glow crimson
 
 ## Icons
 
-**Rule: icons only where they aid scanning, never decorative.**
+Família: **Phosphor** (`@phosphor-icons/react/ssr`). Traço arredondado.
 
-Allowed:
-- Bottom nav icons (Home, Calendar, Settings) — 20px, inactive gray / active green
-- Action buttons (+ for add, trash for delete, pencil for edit)
-- Status indicators (wifi-off for offline, fire for streak)
+| Uso | Peso | Tamanho |
+| --- | ---- | ------- |
+| Nav inactiva | `regular` | 22 |
+| Nav activa | `fill` | 22 |
+| Bolha de card / acção | `regular` | 18 dentro de 40×40 |
+| Inline (label, meta) | `regular` / `fill` se estado | 16 |
+| FAB | `bold` | 26 |
 
-Forbidden:
-- Icons next to every list item as decoration
-- Icons inside input fields without function
-- Emoji as UI icons (allowed only in streak/gamification copy)
+Bolha: `IconBubble` — `size-10 rounded-lg bg-secondary text-primary`. Água usa tom sky. Não usar Lucide nem emoji como ícone de UI.
 
-Use `lucide-react` exclusively. Size: `16px` inline, `20px` nav, `24px` standalone action.
-
-## Lists & Entries
-
-- Each entry: two lines max — **type badge + description** on line 1, **time** on line 2
-- Type badge: small pill `rounded-full px-2 py-0.5 text-xs font-medium`
-  - Escape: `bg-red-100 text-red-700`
-  - Exercise: `bg-green-100 text-green-700`
-- No left border accents, no colored left strips
-- Tap target: minimum `44px` height
-
-## Calendar Heatmap
-
-- Grid: 7 columns (days of week), rows per week
-- Each day: circle or rounded square, `32px × 32px`
-- Color states:
-  - Empty: `bg-muted` (light gray)
-  - Has exercise: `bg-green-200`
-  - Has escape: `bg-red-200`
-  - Both: `bg-orange-200`
-  - Today: ring `ring-2 ring-green-600`
-- No numbers inside cells (show on tap/hover only)
-- Month navigation: `<` `>` arrows, month+year centered
+Mapeamento: Início `House`, Calendário `CalendarBlank`, Peso `Scales`, Ajustes `Gear`, Exercício `Barbell`, Água `Drop`.
 
 ## Bottom Navigation
 
-- 3 items only: Home, Calendar, Settings
-- No labels (icons only) — or short 1-word labels max
-- Active: green-600 icon + green underline dot
-- Inactive: gray-400 icon
-- Background: white with top border, `backdrop-blur` if content scrolls beneath
+4 itens: Início, Calendário, Peso, Ajustes. Activo = `#E50914`. Fundo `bg-card/90` + blur.
 
-## Forms & Inputs
+## Calendar
 
-- Input: `rounded-xl border border-input bg-background px-3 py-3`
-- Label: above input, `text-sm font-medium mb-1`
-- No floating labels
-- Error: red text below field, `text-xs text-destructive`
-- Textarea: same style, `min-h-[80px]`, no resize
-
-## Bottom Sheets (Entry Form)
-
-- Native `<dialog>` element, slides up from bottom
-- Handle bar at top: `w-10 h-1 rounded-full bg-muted mx-auto mb-4`
-- Max height: `80vh`, scrollable content
-- Close on backdrop click or swipe down
-
-## Empty States
-
-- Centered illustration (simple SVG or emoji) + heading + subtext
-- No icon walls, no complex graphics
-- Example: "Nenhuma entrada hoje" + small muted text
+- Hoje: disco primary + glow
+- Dias com exercício: ponto primary
+- Água: sky; peso: amber
+- Date picker: seleccionado filled; hoje = anel
 
 ## What NOT to do
 
-- No gradient text or gradient backgrounds
-- No card hover animations in mobile (no `hover:scale`)
-- No `shadow-lg` or `shadow-xl` on cards
-- No icons beside every piece of text as decoration
-- No colored section headers with background fills
-- No multiple font weights mixed in a single card
-- No `text-xs` for primary content — minimum `text-sm`
+- Verde como marca (é só sucesso)
+- Vermelho da marca para mensagens de erro
+- Fraunces / Nunito
+- Copy de eventos / ingressos
+- Passos / Health Connect na PWA (ainda não há fonte)
+- Side-stripe borders, gradient text

@@ -10,8 +10,6 @@ import { addDaysIso } from "@/lib/weight-seven-day-chart";
 import { computeWeightTrendBundle } from "@/lib/weight-trend";
 import { DateSync } from "@/components/date-sync";
 import { redirect } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 export default async function WeightPage({
   searchParams,
@@ -51,16 +49,10 @@ export default async function WeightPage({
   return (
     <div className="flex flex-col gap-4 px-4 py-6 pb-20">
       <DateSync serverDate={today} />
-      <div className="flex items-center gap-3">
-        <Link
-          href="/home"
-          aria-label="Voltar ao início"
-          className="rounded-lg p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
-        >
-          <ArrowLeft size={20} aria-hidden />
-        </Link>
-        <h1 className="text-2xl font-bold">Histórico de Peso</h1>
-      </div>
+      <header className="space-y-1">
+        <p className="kicker">Tendência</p>
+        <h1 className="text-display-home">Peso</h1>
+      </header>
 
       <WeightTrendStatusCard bundle={trendBundle} goalTargetKg={goalTargetKg} />
 

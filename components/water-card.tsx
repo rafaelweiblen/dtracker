@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash, Drop, CloudArrowUp } from "@phosphor-icons/react/ssr";
+import { IconBubble, iconSize } from "@/components/ui/icon";
 import type { Entry } from "@/db/schema";
 import { cn } from "@/lib/utils";
 
@@ -43,7 +44,7 @@ export function WaterCard({ entry, onDelete }: WaterCardProps) {
 
   return (
     <div
-      className="relative overflow-hidden rounded-xl border border-border/90 shadow-sm shadow-black/[0.02]"
+      className="relative overflow-hidden rounded-2xl border border-border"
       onTouchStart={canDelete ? handleTouchStart : undefined}
       onTouchEnd={canDelete ? handleTouchEnd : undefined}
       onMouseEnter={canDelete ? () => setHoverVisible(true) : undefined}
@@ -57,7 +58,7 @@ export function WaterCard({ entry, onDelete }: WaterCardProps) {
             className="flex w-16 items-center justify-center bg-destructive/15 text-destructive focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Excluir"
           >
-            <Trash2 size={18} aria-hidden />
+            <Trash size={iconSize.md} weight="regular" aria-hidden />
           </button>
         </div>
       )}
@@ -69,13 +70,16 @@ export function WaterCard({ entry, onDelete }: WaterCardProps) {
         )}
         onClick={() => actionsVisible && setActionsVisible(false)}
       >
-        <div className="flex flex-1 items-center justify-between gap-3 overflow-hidden">
-          <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-600 dark:text-sky-400">
-            Água
-          </span>
+        <IconBubble tone="water">
+          <Drop size={iconSize.md} weight="regular" />
+        </IconBubble>
+        <div className="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
+          <span className="text-sm font-semibold">Água</span>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{formatTime(entry.createdAt)}</span>
-            {entry.pendingSync && <span aria-hidden>⏳</span>}
+            {entry.pendingSync && (
+              <CloudArrowUp size={iconSize.sm} weight="regular" aria-label="A sincronizar" />
+            )}
           </div>
         </div>
       </div>

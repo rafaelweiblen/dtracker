@@ -1,22 +1,24 @@
 import { auth } from "@/auth";
-import { getEntriesForDate } from "@/db/queries/entries";
+import { getEntriesForDate, getExerciseRecordDates } from "@/db/queries/entries";
 import { getWeightWithPrevious } from "@/db/queries/weights";
 import { HomeClientWrapper } from "@/components/home-client-wrapper";
+import { WeekStrip } from "@/components/week-strip";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { CaretLeft } from "@phosphor-icons/react/ssr";
+import { iconSize } from "@/components/ui/icon";
 
 function isValidDate(date: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(date) && !isNaN(Date.parse(date));
 }
 
 function formatDate(iso: string) {
-  return new Intl.DateTimeFormat("pt-BR", {
+  const raw = new Intl.DateTimeFormat("pt-BR", {
     weekday: "long",
     day: "numeric",
     month: "long",
-    year: "numeric",
   }).format(new Date(`${iso}T12:00:00`));
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 
 export default async function DayDetailPage({
@@ -30,33 +32,41 @@ export default async function DayDetailPage({
 
   const today = new Date().toISOString().slice(0, 10);
   if (date > today) redirect("/home");
+  if (date === today) redirect("/home");
 
   const session = await auth();
   if (!session?.user?.id) redirect("/");
 
-  const [entries, weightData] = await Promise.all([
+  const [entries, weightData, exerciseDates] = await Promise.all([
     getEntriesForDate(session.user.id, date),
     getWeightWithPrevious(session.user.id, date),
+    getExerciseRecordDates(session.user.id),
   ]);
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col px-4 pb-6 pt-3">
       <div className="flex items-center gap-2">
         <Link
           href="/calendar"
           aria-label="Voltar ao calendário"
           className="rounded-lg p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40"
         >
-          <ChevronLeft size={20} aria-hidden />
+          <CaretLeft size={iconSize.md} weight="bold" aria-hidden />
         </Link>
-        <h1 className="text-xl font-semibold capitalize">{formatDate(date)}</h1>
+        <header className="min-w-0 space-y-1">
+          <p className="kicker">Dia</p>
+          <h1 className="text-display-home text-foreground">{formatDate(date)}</h1>
+        </header>
       </div>
-      <HomeClientWrapper
-        initialTodayWeight={weightData.today}
-        previousWeight={weightData.previous}
-        initialEntries={entries}
-        date={date}
-      />
+      <WeekStrip today={today} selected={date} markedDates={exerciseDates} />
+      <div className="mt-4 flex flex-col gap-5">
+        <HomeClientWrapper
+          initialTodayWeight={weightData.today}
+          previousWeight={weightData.previous}
+          initialEntries={entries}
+          date={date}
+        />
+      </div>
     </div>
   );
 }
