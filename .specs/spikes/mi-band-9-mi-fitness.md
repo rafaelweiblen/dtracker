@@ -116,7 +116,7 @@ Existem clientes reverse-engineered (ex. [Jenwein/mifit](https://github.com/Jenw
 
 ## Plano do spike (experimentos, por ordem)
 
-**Caminho activo: Health Connect** — detalhes e HC-1…HC-3 em `.specs/spikes/health-connect.md`.
+**Caminho activo: Health Connect** — HC-1…HC-2 e ponteiro HC-3 em `.specs/spikes/health-connect.md`. Persistência Turso + sync diário: `.specs/spikes/health-connect-persist.md`.
 
 Inventário no telemóvel (Android) e smoke no Health Connect **antes** de qualquer app nativa. Dump CSV não é pré-requisito desta fatia.
 
@@ -129,7 +129,7 @@ Fora do spike: CSV em produção, Gadgetbridge, clientes `hlth.io.mi.com`, Fit R
 - [x] Documento com os caminhos A–F e fontes oficiais
 - [x] Recomendação escrita: **Health Connect** (`.specs/spikes/health-connect.md`)
 - [x] Lista do que **não** vamos construir (BLE, Fit REST, cloud Xiaomi reversa; CSV só como backfill)
-- [ ] HC-1…HC-3 no telemóvel (tipos reais + read nativo + contrato dtracker)
+- [x] HC-1…HC-3 no telemóvel (tipos reais + read nativo; contrato em `.specs/spikes/health-connect-persist.md` — P-2…P-4 ainda abertos)
 
 ---
 

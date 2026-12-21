@@ -36,6 +36,20 @@
       "when": 1778100000000,
       "tag": "0004_drop_escape_entries",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1778200000000,
+      "tag": "0005_health_days",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1778300000000,
+      "tag": "0006_health_device_tokens",
+      "breakpoints": true
     }
   ]
 }

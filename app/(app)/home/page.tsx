@@ -1,9 +1,12 @@
 import { auth } from "@/auth";
 import { getEntriesForDate, getExerciseRecordDates, getStreaks } from "@/db/queries/entries";
 import { getWeightWithPrevious } from "@/db/queries/weights";
+import { getHealthDay } from "@/db/queries/health-days";
 import { DateSync } from "@/components/date-sync";
 import { HomeClientWrapper } from "@/components/home-client-wrapper";
+import { HealthPulseCard } from "@/components/health-pulse-card";
 import { WeekStrip } from "@/components/week-strip";
+import { healthDayToView } from "@/lib/health-pulse-format";
 import { redirect } from "next/navigation";
 
 function formatDate(iso: string) {
@@ -30,12 +33,14 @@ export default async function HomePage({
       ? dateParam
       : new Date().toISOString().slice(0, 10);
 
-  const [entries, streaks, weightData, exerciseDates] = await Promise.all([
-    getEntriesForDate(session.user.id, today),
-    getStreaks(session.user.id, today),
-    getWeightWithPrevious(session.user.id, today),
-    getExerciseRecordDates(session.user.id),
-  ]);
+  const [entries, streaks, weightData, exerciseDates, healthDay] =
+    await Promise.all([
+      getEntriesForDate(session.user.id, today),
+      getStreaks(session.user.id, today),
+      getWeightWithPrevious(session.user.id, today),
+      getExerciseRecordDates(session.user.id),
+      getHealthDay(session.user.id, today),
+    ]);
 
   return (
     <div className="flex flex-col px-4 pb-6 pt-3">
@@ -54,6 +59,7 @@ export default async function HomePage({
       </div>
 
       <div className="home-section-reveal home-section-reveal-delay-2 mt-4 flex flex-col gap-5">
+        <HealthPulseCard view={healthDayToView(healthDay)} />
         <HomeClientWrapper
           initialTodayWeight={weightData.today}
           previousWeight={weightData.previous}

@@ -68,6 +68,6 @@ export default function middleware(
 
 export const config = {
   matcher: [
-    "/((?!api/auth|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|sw\\.js|icons/|.*\\.(?:png|svg|ico|webp|jpg|jpeg|gif|html)$).*)",
+    "/((?!api/auth|api/health|_next/static|_next/image|favicon\\.ico|manifest\\.webmanifest|robots\\.txt|sitemap\\.xml|sw\\.js|icons/|.*\\.(?:png|svg|ico|webp|jpg|jpeg|gif|html)$).*)",
   ],
 };

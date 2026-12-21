@@ -1,8 +1,11 @@
 import { auth } from "@/auth";
 import { getEntriesForDate, getExerciseRecordDates } from "@/db/queries/entries";
 import { getWeightWithPrevious } from "@/db/queries/weights";
+import { getHealthDay } from "@/db/queries/health-days";
 import { HomeClientWrapper } from "@/components/home-client-wrapper";
+import { HealthPulseCard } from "@/components/health-pulse-card";
 import { WeekStrip } from "@/components/week-strip";
+import { healthDayToView } from "@/lib/health-pulse-format";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { CaretLeft } from "@phosphor-icons/react/ssr";
@@ -37,10 +40,11 @@ export default async function DayDetailPage({
   const session = await auth();
   if (!session?.user?.id) redirect("/");
 
-  const [entries, weightData, exerciseDates] = await Promise.all([
+  const [entries, weightData, exerciseDates, healthDay] = await Promise.all([
     getEntriesForDate(session.user.id, date),
     getWeightWithPrevious(session.user.id, date),
     getExerciseRecordDates(session.user.id),
+    getHealthDay(session.user.id, date),
   ]);
 
   return (
@@ -60,6 +64,7 @@ export default async function DayDetailPage({
       </div>
       <WeekStrip today={today} selected={date} markedDates={exerciseDates} />
       <div className="mt-4 flex flex-col gap-5">
+        <HealthPulseCard view={healthDayToView(healthDay)} />
         <HomeClientWrapper
           initialTodayWeight={weightData.today}
           previousWeight={weightData.previous}

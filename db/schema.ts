@@ -101,3 +101,51 @@ export const weightGoals = sqliteTable("weight_goals", {
 });
 
 export type WeightGoal = typeof weightGoals.$inferSelect;
+
+/** Agregado diário Mi Fitness / Health Connect. Não misturar com `entries` (AD-006). */
+export const HEALTH_SOURCE_MI_FITNESS = "com.xiaomi.wearable";
+
+export const healthDays = sqliteTable(
+  "health_days",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    date: text("date").notNull(),
+    source: text("source").notNull(),
+    steps: integer("steps"),
+    activeKcal: real("active_kcal"),
+    hrMinBpm: integer("hr_min_bpm"),
+    hrMaxBpm: integer("hr_max_bpm"),
+    sleepMinutes: integer("sleep_minutes"),
+    sleepLightMinutes: integer("sleep_light_minutes"),
+    sleepDeepMinutes: integer("sleep_deep_minutes"),
+    sleepAwakeMinutes: integer("sleep_awake_minutes"),
+    sleepNapMinutes: integer("sleep_nap_minutes"),
+    sessionsJson: text("sessions_json").notNull().default("[]"),
+    recordIdsJson: text("record_ids_json").notNull().default("[]"),
+    syncedAt: integer("synced_at", { mode: "timestamp" }).notNull(),
+  },
+  (t) => [
+    uniqueIndex("uq_health_days_user_date_source").on(
+      t.userId,
+      t.date,
+      t.source
+    ),
+  ]
+);
+
+export type HealthDay = typeof healthDays.$inferSelect;
+
+export const healthDeviceTokens = sqliteTable("health_device_tokens", {
+  id: text("id").primaryKey(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  createdAt: integer("created_at", { mode: "timestamp" }).notNull(),
+  revokedAt: integer("revoked_at", { mode: "timestamp" }),
+});
+
+export type HealthDeviceToken = typeof healthDeviceTokens.$inferSelect;

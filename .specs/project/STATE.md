@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-12-18  
-**Current Work:** Remoção da feature de escapadas da dieta (`entries.type = escape`).
+**Last Updated:** 2026-12-20  
+**Current Work:** Health days sync P1 (sidecar + `health_days` em produção).
 
 ---
 
@@ -34,6 +34,22 @@
 **Reason:** Evitar loop infinito de retry para entradas que falham por erro de validação ou data inválida  
 **Trade-off:** Entrada pode ficar "presa" como failed sem feedback claro ao usuário sobre o motivo  
 **Impact:** UI mostra ⏳ para pendente; não há UI separada para failed (concern documentado)
+
+### AD-006: Pulseira em `health_days`, nunca em `entries` (2026-12-20)
+
+**Decision:** Agregados Mi Fitness / Health Connect vivem na tabela `health_days` (unique `userId, date, source`). O 💪 manual continua só em `entries`.  
+**Reason:** Spike persist — auto-inserir exercício inflaciona streak e duplica o tap. Sono/passos/FC não cabem em `exercise | water`.  
+**Trade-off:** Dois modelos de “treino” (hábito vs pulseira) até uma ligação explícita no futuro.  
+**Impact:** POST `/api/health/sync`; UI cartão separado; origem só `com.xiaomi.wearable`.  
+**Status:** active
+
+### AD-007: Sidecar autentica com bearer de emparelhamento (2026-12-20)
+
+**Decision:** P1 usa APK sidecar (não Capacitor). Auth: cookie Auth.js **ou** `Authorization: Bearer` cujo hash está em `health_device_tokens`. Sem `AUTH_BYPASS` em produção.  
+**Reason:** PWA não lê HC; WebView Google falhou neste HyperOS.  
+**Trade-off:** Dois ícones; token mostrado uma vez em Ajustes.  
+**Impact:** Settings “Ligar pulseira”; rota sync em produção.  
+**Status:** active
 
 ### AD-005: Pure functions extraídas para testabilidade (2026-04-20)
 

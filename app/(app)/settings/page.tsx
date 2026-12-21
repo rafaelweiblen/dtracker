@@ -1,10 +1,15 @@
 import { auth } from "@/auth";
 import { SignOutButton } from "@/components/sign-out-button";
 import { FixDatesButton } from "@/components/fix-dates-button";
+import { PairBandCard } from "@/components/pair-band-card";
+import { hasActiveHealthDeviceToken } from "@/db/queries/health-device-tokens";
 
 export default async function SettingsPage() {
   const session = await auth();
   const user = session?.user;
+  const paired = user?.id
+    ? await hasActiveHealthDeviceToken(user.id)
+    : false;
 
   return (
     <div className="flex flex-col gap-6 p-4">
@@ -33,6 +38,7 @@ export default async function SettingsPage() {
         </div>
       </div>
 
+      <PairBandCard paired={paired} />
       <FixDatesButton />
       <SignOutButton />
     </div>

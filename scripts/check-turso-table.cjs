@@ -23,9 +23,13 @@ async function main() {
     .catch(() => ({ rows: [] }));
   console.log("migrations:", migrations.rows);
 
-  const hasGoals = tables.rows.some((r) => r.name === "weight_goals");
-  console.log("weight_goals:", hasGoals ? "OK" : "MISSING");
-  process.exit(hasGoals ? 0 : 1);
+  const names = tables.rows.map((r) => r.name);
+  const required = ["weight_goals", "health_days", "health_device_tokens"];
+  const missing = required.filter((name) => !names.includes(name));
+  for (const name of required) {
+    console.log(`${name}: ${names.includes(name) ? "OK" : "MISSING"}`);
+  }
+  process.exit(missing.length === 0 ? 0 : 1);
 }
 
 main().catch((err) => {

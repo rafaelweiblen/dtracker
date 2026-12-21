@@ -1,9 +1,11 @@
 # Spike: Health Connect → dtracker (Mi Band 9)
 
-**Status:** In progress  
+**Status:** In progress (HC-1/HC-2 feitos; HC-3 → spike filho)  
 **Parent:** `.specs/spikes/mi-band-9-mi-fitness.md` · [#30](https://github.com/rafaelweiblen/dtracker/issues/30)  
+**Child:** `.specs/spikes/health-connect-persist.md` — persistir no Turso + sync diário  
 **Decision:** caminho **B** — Health Connect (Android). CSV e cloud Xiaomi reversa ficam de fora desta fatia.  
-**Created:** 2026-12-18
+**Created:** 2026-12-18  
+**Updated:** 2026-12-20 — HC-3 movido para `health-connect-persist.md`
 
 ---
 
@@ -17,9 +19,9 @@ Mi Band 9 → Mi Fitness (escrita HC) → Health Connect (on-device)
                                     app Android dtracker
                                     (Health Connect SDK)
                                               ↓
-                                    POST /api/...  (sessão Auth.js)
+                                    POST /api/health/sync  (sessão Auth.js)
                                               ↓
-                                    Turso: entries / weights
+                                    Turso: health_days (ver spike persist)
 ```
 
 iOS (Apple Health) fica para depois — o telemóvel do spike assume **Android**.
@@ -72,9 +74,19 @@ No telemóvel Android:
    - Activity → Exercise (sessões)
    - Body measurements → Weight (se existir)
 
-**Estado (2026-12-18):**
+**Estado (2026-12-19):**
 - HC-1a: Mi Fitness **ligado** ao Health Connect (confirmado).
-- HC-1b: utilizador reporta **dados só no Mi Fitness**, nada visível na app de saúde Google. Ligação ≠ escrita. Sem records no HC, HC-2 não tem o que ler. CSV **fora** desta fatia.
+- HC-1b + HC-2: dump `Dieta/health-connect-dump/hc-dump.json` (19 Dez 22:58, 30 dias, `America/Sao_Paulo`). Mi Fitness **escreve** `ExerciseSessionRecord` e `StepsRecord` (`com.xiaomi.wearable`). **Não escreve** `WeightRecord`. CSV **fora** desta fatia.
+
+**Mi Fitness escreve / não escreve (origem `com.xiaomi.wearable`):**
+
+| Tipo HC | Escreve? | Notas no dump |
+| ------- | -------- | ------------- |
+| `ExerciseSessionRecord` | **sim** (4 sessões) | 10–11 Dez: running (56), other (0), biking stationary (9) |
+| `StepsRecord` | **sim** (122 records, buckets ~30 min) | 10–16 Dez; dump truncado em 1000 records globais (pageSize) |
+| `WeightRecord` | **não** | 1 peso (87,7 kg, 10 Dez) veio de `com.google.android.apps.fitness` |
+
+Outras origens no mesmo HC: Google Fit (19 sessões, sobretudo biking + walking=79) e sensor do telefone (`com.android.healthconnect.phone.*`). Passos Fit espelham em parte os da Xiaomi — **dedupe obrigatório**. Histórico efetivo começa ~10 Dez (data da ligação), não 30 dias.
 
 **Hipótese principal:** permissões de *write* do Mi Fitness desligadas, itens de sync não seleccionados (FAQ Xiaomi: Third-party → Health → escolher métricas), ou a olhar para Google Fit em vez de Health Connect → Data and access → tipo → *See all entries*. Bug conhecido: Mi Fitness só escreve para o HC **com a app aberta**; depois a sync morre.
 
@@ -90,15 +102,19 @@ App Android (Kotlin ou Capacitor+plugin) que:
 
 **Done when:** vemos no ecrã pelo menos um record cuja `dataOrigin` contenha o pacote do Mi Fitness (`com.xiaomi.wearable` / `com.mi.health` — confirmar no dispositivo).
 
-### HC-3 — Decidir o contrato com o dtracker
+**Resultado (2026-12-19):** origem confirmada `com.xiaomi.wearable`. App throwaway `dev.dtracker.hcdump` no Xiaomi 15T (HyperOS 3 / Android 16). JSON puxado via `adb exec-out run-as … cat files/hc-dump.json`.
 
-Se HC-1 mostrar sessões de exercício: mapear `startTime` (data local) → `createEntry({ type: "exercise", description, date })`, com dedupe (`source=health-connect` + id do record).
+### HC-3 — Contrato com o dtracker — **movido**
 
-Se só houver passos: **não** fingir exercício; ou RF nova (passos/dia) ou abortar treinos automáticos.
+A hipótese inicial (`createEntry` por sessão de exercício) **não** fecha o problema: o dump completo traz sono/FC/passos/kcal; `createEntry` é server action (não REST); `entries` não tem origem/id HC.
 
-**Done when:** nota “importamos X; não importamos Y” + esboço do endpoint.
+Contrato, endpoint, auth e sync diário estão no filho:
 
-Fora desta spike: Play Store, iOS, background sync, CSV, Gadgetbridge.
+**[`.specs/spikes/health-connect-persist.md`](health-connect-persist.md)**
+
+Resumo P-1 (2026-12-20): **não** meter sono/passos/FC em `entries`; tabela nova `health_days` (1 row / user / date / `com.xiaomi.wearable`); FC só min–máx; peso **não** importar; 💪 continua manual. POST `/api/health/sync` ainda throwaway (P-2). Cron Vercel **não** lê o HC.
+
+Fora do spike pai: Play Store, iOS, CSV, Gadgetbridge. Background / sync diário = P-3/P-4 do filho.
 
 ---
 
@@ -119,9 +135,9 @@ Fora desta spike: Play Store, iOS, background sync, CSV, Gadgetbridge.
 
 - [x] Decisão B registada (este doc)
 - [x] HC-1a: Mi Fitness ligado ao Health Connect (confirmado pelo utilizador, 2026-12-18)
-- [ ] HC-1b: tipos que o Mi Fitness **realmente** escreve (Steps / Exercise / Weight)
-- [ ] HC-2: um read nativo com origem Mi Fitness
-- [ ] HC-3: contrato dtracker ou “não há sessão de exercício no HC”
+- [x] HC-1b: dados visíveis no Health Connect (confirmado 2026-12-19; tipos via dump)
+- [x] HC-2: dump nativo JSON (app `Dieta/health-connect-dump`) + origem `com.xiaomi.wearable`
+- [x] HC-3: contrato dtracker — **substituído** por `.specs/spikes/health-connect-persist.md` (não usar `createEntry`; `health_days` + POST `/api/health/sync`)
 
 ---
 
